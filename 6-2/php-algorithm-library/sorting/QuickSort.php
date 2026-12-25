@@ -12,8 +12,8 @@ class QuickSort
         // Select the pivot (first element)
         $pivot = $arr[0];
         // Partition the array into two halves
-        $left = array_filter(array_slice($arr, 1), fn($x) => $x <= $pivot);
-        $right = array_filter(array_slice($arr, 1), fn($x) => $x > $pivot);
+        $left = array_values(array_filter(array_slice($arr, 1), fn($x) => $x <= $pivot));
+        $right = array_values(array_filter(array_slice($arr, 1), fn($x) => $x > $pivot));
         // Recursive calls and merging the sorted halves
         return array_merge(self::sort($left), [$pivot], self::sort($right));
     }
